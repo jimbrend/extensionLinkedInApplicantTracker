@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Applicant Desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Applicant&nbsp;Desk</h1>
+          <p class="tagline">Your captured candidates, in one place.</p>
+        </div>
+      </div>
+      <div class="masthead-actions">
+        <button id="exportCsv" class="btn btn-ghost">Export CSV</button>
+        <button id="exportJson" class="btn btn-ghost">Export JSON</button>
+        <button id="settingsBtn" class="btn btn-ghost" title="Selector settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="ledger" id="stats" aria-label="Pipeline summary"></section>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search name, title, email, notes…" autocomplete="off" />
+      </div>
+      <div class="filters" id="statusFilters"></div>
+      <label class="sort">
+        Sort
+        <select id="sort">
+          <option value="recent">Most recent</option>
+          <option value="name">Name A–Z</option>
+          <option value="email">Has email first</option>
+          <option value="status">Status</option>
+        </select>
+      </label>
+    </div>
+
+    <main class="board" id="board">
+      <!-- cards injected here -->
+    </main>
+
+    <!-- Detail drawer -->
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-inner" id="drawerInner"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- Settings modal -->
+    <div class="modal" id="settingsModal" aria-hidden="true">
+      <div class="modal-card">
+        <h2>Selector settings</h2>
+        <p class="modal-note">
+          LinkedIn changes its layout often. If capture stops finding people,
+          paste updated CSS selectors here (one per line). Leave blank to use defaults.
+        </p>
+        <label>Applicant card selectors
+          <textarea id="selCards" rows="4" spellcheck="false"></textarea>
+        </label>
+        <label>Name selectors
+          <textarea id="selName" rows="3" spellcheck="false"></textarea>
+        </label>
+        <label>Contact / email trigger selectors
+          <textarea id="selContact" rows="3" spellcheck="false"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button id="resetSel" class="btn btn-ghost">Reset to defaults</button>
+          <button id="saveSel" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <template id="emptyTpl">
+      <div class="empty">
+        <span class="empty-mark" aria-hidden="true"></span>
+        <h2>No applicants yet</h2>
+        <p>
+          Open a LinkedIn applicants list or a candidate profile, then click
+          <strong>Capture applicants</strong> (the pill in the corner of the page,
+          or the extension popup). They'll appear here.
+        </p>
+      </div>
+    </template>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

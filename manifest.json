@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Applicant Desk",
+  "version": "1.1.0",
+  "description": "Capture LinkedIn applicants you're viewing — names, profiles, emails — into a navigable hiring dashboard.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["*://*.linkedin.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Applicant Desk",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.linkedin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

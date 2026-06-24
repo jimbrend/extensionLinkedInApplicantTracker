@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Applicant Desk</title>
+  </head>
+  <body>
+    <header class="pop-head">
+      <span class="mark" aria-hidden="true"></span>
+      <h1>Applicant Desk</h1>
+    </header>
+
+    <p class="hint" id="context">Open a LinkedIn applicants list or profile.</p>
+
+    <label class="toggle">
+      <input id="auto" type="checkbox" />
+      <span><strong>Auto-capture</strong> while scrolling</span>
+    </label>
+
+    <button id="capture" class="btn btn-primary">Capture what's visible now</button>
+    <button id="reveal" class="btn btn-dark">Reveal emails on this page</button>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div class="stat-row">
+      <div class="stat"><span id="total" class="num">0</span><span class="lbl">captured</span></div>
+      <div class="stat"><span id="withEmail" class="num">0</span><span class="lbl">with email</span></div>
+    </div>
+
+    <button id="open" class="btn btn-ghost">Open dashboard →</button>
+
+    <footer class="pop-foot">
+      Email reveal clicks through "Contact info" one at a time with a pause between
+      each to stay under LinkedIn's automation radar. Use only on applicants you're
+      authorized to manage.
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
